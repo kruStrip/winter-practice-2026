@@ -112,11 +112,11 @@ https://zerno7.vercel.app/?utm_source=instagram&utm_medium=social&utm_campaign=b
 
 ![DebugView: событие cta_click, раскрыт параметр button_name=hero_signup](screens/05-cta-click-button.png)
 
-*Снимок 5. GA4 → DebugView. В центре два события `cta_click` — в 12:05:08 и 12:05:27. Раскрыт параметр `button_name` со значением `hero_signup`. Выше видны `batch_ordering_id`, `batch_page_id`, `debug_mode`; ниже — `engagement_time_msec`, `ga_session_id`. Справа в блоке «Основные события»: `cta_click` — 2, `form_error` — 1, `generate_lead` — 1. Левая панель GA4 обрезана.*
+*Снимок 5. GA4 → DebugView. В центре два события `cta_click` — в 12:05:08 и 12:05:27. Раскрыт параметр `button_name` со значением `hero_signup`. Выше видны `batch_ordering_id`, `batch_page_id`; ниже — `debug_mode`, `engagement_time_msec`, `ga_session_id`. Справа в блоке «Основные события»: `cta_click` — 2, `form_error` — 1, `generate_lead` — 1. Окно браузера, вкладки и адресная строка в кадр не попали; видна верхняя панель Google Analytics.*
 
 ![То же событие cta_click: раскрыт page_section=hero](screens/06-cta-click-section.png)
 
-*Снимок 6. То же событие, прокрученный список параметров. Раскрыт `page_section` со значением `hero`, ниже `page_location` и `page_title`. Вместе со снимком 5 это показывает оба обязательных параметра кнопки: имя кнопки и раздел страницы. Время событий то же — 12:05:08 и 12:05:27.*
+*Снимок 6. То же событие, прокрученный список параметров. Раскрыт `page_section` со значением `hero`, ниже `page_location` и `page_title`. Вместе со снимком 5 это показывает оба обязательных параметра кнопки: имя кнопки и раздел страницы. Время событий то же — 12:05:08 и 12:05:27. Окно браузера, вкладки и адресная строка в кадр не попали; видна верхняя панель Google Analytics.*
 
 Второе действие — клик по карточке курса «Бариста с нуля». Оно отправляет `view_course` с `course_name=barista_basic` и показывает, какой именно курс заинтересовал человека, а не просто «клик по карточке».
 
