@@ -104,7 +104,7 @@
 
 ![Lighthouse, мобильный профиль: 96 / 100 / 100 / 100](screens/07-lighthouse.png)
 
-*Снимок 7. Отчёт Lighthouse для `https://zerno7.vercel.app`, режим Mobile. Четыре круга: Performance 96, Accessibility 100, Best practices 100, SEO 100. Ниже — метрики LCP 1,9 с, TBT 170 мс, CLS 0 и время до первого байта. Отчёт открыт в браузере с адресной строкой `lighthouse-mobile.html` из папки `screens/lighthouse`.*
+*Снимок 7. Отчёт Lighthouse для `https://zerno7.vercel.app`, режим Mobile. Четыре круга: Performance 96, Accessibility 100, Best practices 100, SEO 100. Ниже — метрики LCP 1,9 с, TBT 170 мс, CLS 0 и время до первого байта. Отчёт открыт из файла `screens/lighthouse/lighthouse-mobile.html`; окно браузера, вкладки и адресная строка в кадр не попали.*
 
 ## Что здесь наблюдение, а что учебные данные
 

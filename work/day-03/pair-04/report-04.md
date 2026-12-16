@@ -106,7 +106,7 @@
 
 ![DebugView: generate_lead с lead_source=vk](screens/03-generate-lead-source.png)
 
-*Снимок 3. GA4 DebugView, событие `generate_lead` от 11:44:22. Раскрыт параметр `lead_source` со значением `vk`, ниже — `page_location` и `page_title`. В блоке «Основные события» за 30 минут: `messenger_click` — 3, `bean_view`, `generate_lead`, `select_course_date`, `social_click`, `view_course` — по 1. Слева шкала времени 11:38–11:46. Верхняя панель браузера и служебная плашка отладки обрезаны.*
+*Снимок 3. GA4 DebugView, событие `generate_lead` от 11:44:22. Раскрыт параметр `lead_source` со значением `vk`, ниже — `page_location` и `page_title`. В блоке «Основные события» за 30 минут: `messenger_click` — 3, `bean_view`, `generate_lead`, `select_course_date`, `social_click`, `view_course` — по 1. Слева шкала времени 11:38–11:46. Окно браузера, вкладки, адресная строка и служебная плашка отладки в кадр не попали.*
 
 ![DebugView: то же событие, раскрыт lead_course=barista_basic](screens/04-generate-lead-course.png)
 
@@ -122,7 +122,7 @@
 
 ![DebugView: form_error с field_name=form и error_type=server](screens/05-form-error-server.png)
 
-*Снимок 5. GA4 DebugView, событие `form_error` от 11:56:57. Раскрыт параметр `error_type` со значением `server`; ниже в списке — `field_name`, `ga_session_id`, `ga_session_number`. В блоке «Основные события»: `form_error` — 1 и `generate_lead` — 1. Слева шкала времени 11:48–11:57. Верхняя панель GA4 обрезана.*
+*Снимок 5. GA4 DebugView, событие `form_error` от 11:56:57. Раскрыт параметр `error_type` со значением `server`; ниже в списке — `field_name`, `ga_session_id`, `ga_session_number`. В блоке «Основные события»: `form_error` — 1 и `generate_lead` — 1. Слева шкала времени 11:48–11:57. Окно браузера, вкладки и адресная строка в кадр не попали.*
 
 Та же ошибка видна на самой форме. Поля не очищены: человеку не нужно заново вводить имя и телефон, он исправляет то, что просит сервер, и отправляет снова.
 
