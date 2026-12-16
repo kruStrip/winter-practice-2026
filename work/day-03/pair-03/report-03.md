@@ -155,7 +155,7 @@ https://zerno7.vercel.app/?utm_source=instagram&utm_medium=social&utm_campaign=b
 
 ## Переход из публикации
 
-Instagram-ссылка U-01 пока не опубликована, поэтому живой переход проверялся на U-05 — короткой ссылке ВКонтакте `https://clck.ru/3Xg9xP`. Она ведёт на `courses.html` и разворачивается в полный адрес с четырьмя метками: `utm_source=vk`, `utm_medium=social`, `utm_campaign=barista_dec_2026`, `utm_content=post_01`.
+Instagram-ссылка U-01 не опубликована, поэтому живой переход проверялся на U-05 — короткой ссылке ВКонтакте `https://clck.ru/3Xg9xP`. Она ведёт на `courses.html` и разворачивается в полный адрес с четырьмя метками: `utm_source=vk`, `utm_medium=social`, `utm_campaign=barista_dec_2026`, `utm_content=post_01`.
 
 ![Короткая ссылка U-05 открывает courses.html с четырьмя UTM-метками в адресе](screens/09-vk-short-link.png)
 
