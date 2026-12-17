@@ -47,8 +47,19 @@
 
 *Лист `leads`: две учебные заявки с одинаковыми контактами и разными `request_id`.*
 
+## Защита
+
+Тема — третий день практики: метрики и аналитика интеграции. Доклад на 6:45–6:55, 12 слайдов, от размеченной ссылки до строки в таблице и события `generate_lead`.
+
+- [Презентация к защите, PDF](presentation/zashchita.pdf) · [исходник PPTX](presentation/zashchita.pptx)
+- [Доклад: хронометраж, текст по слайдам, вопросы и ответы](presentation/doklad.md)
+- [План слайдов](docs/prezentaciya.md)
+- [Описание работы](docs/opisanie.md) · [бланк сдачи](docs/kursovaya.md) · [схема](docs/scheme.png)
+
 ## Ссылки
 
 - Сайт «Зерно 7» — https://zerno7.vercel.app
-- Дашборд по кампаниям — https://datalens.ru/weqe6eejfof4e-day-02-campaign-totals-dashboard
+- Репозиторий проекта — https://github.com/kruStrip/tz-02-kofeynya-zerno7
+- Дашборд «Зерно 7 — заявки и UTM» — https://datalens.ru/i0ks3zesx0j80-zerno-7-zayavki-i-utm
+- Дашборд по кампаниям (день 2) — https://datalens.ru/weqe6eejfof4e-day-02-campaign-totals-dashboard
 - Сайт лаборатории GA4 — https://krustrip.github.io
