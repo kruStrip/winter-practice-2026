@@ -1,0 +1,86 @@
+ПАРА 4 · ЭТАП 3 · ХРАНИТЕЛЬ БУРИ · проверка в мастерской Storm
+проект: minecraft/work-pair4/Storm   (сборка без графического окна: --build 3)
+------------------------------------------------------------------------
+1. Java и пять файлов boss до правки
+openjdk version "21.0.12.1" 2026-08-18
+grep -c TODO src/data/storm/function/boss/*.mcfunction
+  boss/enrage.mcfunction:1
+  boss/gear.mcfunction:1
+  boss/strike.mcfunction:1
+  boss/update.mcfunction:1
+  boss/win.mcfunction:1
+
+2. Пять файлов заполнены из reference
+cp ../../00-start/Storm/reference/boss/*.mcfunction src/data/storm/function/boss/
+grep -c TODO ... -> 0 во всех пяти
+
+3. Сборка 3
+$ java -jar Studio.jar --build 3
+Storm.jar: 63
+tellraw @s {"text":"Легенды · пара 3 · сборка активна","color":"aqua"}
+unzip -l build/Storm.jar | tail -2
+    90306                     63 files
+ls -l build/Storm.jar -> 29 873 Б
+sha256: 1ceedb985d2673b87c0591a2aa0811003aa32f8ceb2010b0dd424fa9a405b56a
+сверка: SHA-256 совпал с 03-guardian/Storm/build/Storm.jar;
+        diff -rq src с 03-guardian/Storm/src — отличий нет
+
+4. Опыт с порогом второй фазы: ..30 -> ..40
+src/data/storm/function/boss/update.mcfunction, строка 3
+было:  execute if score @s stBossHP matches ..30 if score @s stBossPhase matches 1 run function storm:boss/enrage
+стало: execute if score @s stBossHP matches ..40 if score @s stBossPhase matches 1 run function storm:boss/enrage
+$ java -jar Studio.jar --build 3
+Storm.jar: 63
+в JAR: matches ..40
+unzip -l build/Storm.jar | tail -2
+    90306                     63 files
+ls -l build/Storm.jar -> 29 874 Б
+sha256: 5e45aa917210834b7fbe99c7c3944e505b918c84720ac9474a33a00e2f135c04
+копия: Storm-pair3-threshold40.jar
+
+5. Возврат ..30 и контрольная сборка
+$ java -jar Studio.jar --build 3
+Storm.jar: 63
+sha256: 1ceedb985d2673b87c0591a2aa0811003aa32f8ceb2010b0dd424fa9a405b56a
+сборка снова совпала с 03-guardian байт в байт
+
+6. Опыт с интервалом разрядов: 60 -> 80 тиков
+src/data/storm/function/boss/strike.mcfunction, строка 4
+было:  execute if score @s stBossPhase matches 2 run scoreboard players set @s stBossTime 60
+стало: execute if score @s stBossPhase matches 2 run scoreboard players set @s stBossTime 80
+$ java -jar Studio.jar --build 3
+Storm.jar: 63
+в JAR: stBossTime 80
+unzip -l build/Storm.jar | tail -2
+    90306                     63 files
+ls -l build/Storm.jar -> 29 872 Б
+sha256: 351bad44b4cc066e035426efb1fb1faa254edb47099a6a48f0e1c600bcbaa0fc
+копия: Storm-pair3-interval80.jar
+
+7. Возврат 60 и контрольная сборка
+$ java -jar Studio.jar --build 3
+Storm.jar: 63
+sha256: 1ceedb985d2673b87c0591a2aa0811003aa32f8ceb2010b0dd424fa9a405b56a
+
+8. Расчёты Хранителя (20 тиков = 1 с)
+Здоровье 60, удар молота 9:
+  60 - 9 x 3 = 33   после третьего удара
+  60 - 9 x 4 = 24   после четвёртого
+  порог 30: вторая фаза после четвёртого удара (24 <= 30)
+  порог 40: вторая фаза после третьего удара (33 <= 40) — на удар раньше
+Всего ударов до победы: 60 / 9 = 6,7 -> 7
+
+Цикл разрядов:
+  первая фаза: 100 тиков = 5,0 с
+  вторая фаза: 60 тиков = 3,0 с
+  опыт:        80 тиков = 4,0 с
+  предупреждение: stBossTime = 30 -> 30 / 20 = 1,5 с
+  круг рисуется последние 30 тиков, спокойное время:
+    100 тиков: 5,0 - 1,5 = 3,5 с
+     80 тиков: 4,0 - 1,5 = 2,5 с
+
+Разряд:
+  радиус поражения 3 блока: player[distance=..3]
+  на 4 блоках игрок получает «Мимо», урона нет
+  урон 4 (minecraft:magic) только в режиме survival
+  молния визуальная: electric_spark + end_rod + cloud, без поджога

@@ -1,0 +1,91 @@
+ПАРА 4 · ЭТАП 4 · ПЕЧАТЬ ВЕТРА · проверка в мастерской Storm
+проект: minecraft/work-pair4/Storm   (сборка без графического окна: --build 4)
+------------------------------------------------------------------------
+1. Четыре файла wind до правки
+grep -c TODO src/data/storm/function/wind/*.mcfunction
+  wind/forge.mcfunction:1
+  wind/pulse.mcfunction:1
+  wind/push.mcfunction:1
+  wind/use.mcfunction:1
+
+2. Четыре файла заполнены из reference
+cp ../../00-start/Storm/reference/wind/*.mcfunction src/data/storm/function/wind/
+grep -c TODO ... -> 0 во всех четырёх
+
+3. Сборка 4 с исходными настройками
+$ java -jar Studio.jar --build 4
+Storm.jar: 71
+tellraw @s {"text":"Легенды · пара 4 · сборка активна","color":"aqua"}
+unzip -l build/Storm.jar | tail -2
+    92784                     71 files
+ls -l build/Storm.jar -> 32 949 Б
+sha256: 55f85341bc0ac9d9e15c91817c285dbd6f19d913c14f817c59f281e8de73a519
+сверка: SHA-256 совпал с 04-artifact/Storm/build/Storm.jar;
+        diff -rq src с 04-artifact/Storm/src — отличий нет
+
+4. Своя версия печати: радиус 4 и перезарядка 60 тиков
+src/data/storm/function/wind/pulse.mcfunction, строка 4
+было:  execute as @e[type=minecraft:husk,tag=storm.enemy,distance=..6] at @s run function storm:wind/push
+стало: execute as @e[type=minecraft:husk,tag=storm.enemy,distance=..4] at @s run function storm:wind/push
+src/data/storm/function/wind/use.mcfunction, строка 2
+было:  scoreboard players set @s stWind 100
+стало: scoreboard players set @s stWind 60
+$ java -jar Studio.jar --build 4
+Storm.jar: 71
+в JAR: distance=..4 и stWind 60
+unzip -l build/Storm.jar | tail -2
+    92783                     71 files
+ls -l build/Storm.jar -> 32 950 Б
+sha256: 294d1d3f63150f63b75b5dbd0c8ac1adfa5dadb6f75308b5aed9257cfc4921c7
+копия: Storm-pair4-radius4-cd60.jar
+
+5. Своя иконка 16 x 16
+было: artifact.png 16x16 sRGB, 361 Б, sha256 e7e7a26f...b971e42
+стало: artifact-final.png 16x16 sRGBA, 225 Б, sha256 18e65ee1...67a4174
+палитра: #140F28 контур, #FFD562 и #EE9428 кольцо,
+         #6AEFE0 и #25C6C1 завиток, #D6FFF1 искра
+непрозрачных клеток 89 из 256, остальные прозрачные
+
+$ cp artifact-final.png src/assets/storm/textures/item/artifact.png
+$ java -jar Studio.jar --build 4
+Storm.jar: 71
+unzip -p build/Storm.jar assets/storm/textures/item/artifact.png > from-jar.png
+sha256 src/.../artifact.png  = 18e65ee1...67a4174
+sha256 artifact-final.png    = 18e65ee1...67a4174
+sha256 from-jar.png          = 18e65ee1...67a4174
+unzip -l build/Storm.jar | tail -2
+    92647                     71 files
+ls -l build/Storm.jar -> 32 816 Б
+sha256: 1c998d13cfa48146f17bbb55d30887be3a2bc17484803ff2b8ddfc6297753451
+финал: Storm-pair4-final.jar
+
+6. Сверка финального JAR с 04-artifact
+diff -rq распакованных JAR — ровно три отличия:
+  assets/storm/textures/item/artifact.png
+  data/storm/function/wind/pulse.mcfunction   (distance=..6 -> ..4)
+  data/storm/function/wind/use.mcfunction     (stWind 100 -> 60)
+остальные 68 файлов совпали
+
+7. Расчёты печати (20 тиков = 1 с)
+Радиус и цели на схеме (3, 5, 7 блоков):
+  радиус 6: в зоне 3 и 5 -> 2 цели из 3, цель на 7 мимо
+  радиус 4: в зоне только 3 -> 1 цель из 3
+  радиус 8: в зоне все три -> 3 из 3
+  цель без метки storm.enemy не выбирается ни при каком радиусе
+
+Перезарядка:
+  100 тиков / 20 = 5,0 с (исходная)
+   60 тиков / 20 = 3,0 с (своя)
+  ускорение speed 3 1 true длится 3 с
+  при 60 тиках второй порыв доступен сразу после ускорения,
+  при 100 тиках — через две секунды после его окончания
+
+Порыв:
+  forge: 1 ядро -> 1 печать, clear ... 1 ограничивает обмен
+  push: сдвиг на 1 блок, если сзади свободно;
+        slowness 2 1 (2 с) проходит и у стены;
+        урона в wind/* нет
+  скорость: amplifier 1 = второй уровень, 3 с
+
+8. Игра не запускалась: нет Minecraft Java Edition и профиля Fabric.
+   Проверено сборкой, сверкой JAR и расчётом по схеме.
