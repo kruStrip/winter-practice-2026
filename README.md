@@ -24,7 +24,7 @@
 | 1 | Счётчик GA4, UTM-метки, публикация сайта | [1](work/day-01/pair-01/report-01.md) · [2](work/day-01/pair-02/report-02.md) · [3](work/day-01/pair-03/report-03.md) · [4](work/day-01/pair-04/report-04.md) |
 | 2 | События формы, заявки в таблице, ManyChat, DataLens | [1](work/day-02/pair-01/report-01.md) · [2](work/day-02/pair-02/report-02.md) · [3](work/day-02/pair-03/report-03.md) · [4](work/day-02/pair-04/report-04.md) |
 | 3 | Проект «Зерно 7»: ТЗ, путь до формы, метки, заявка | [1](work/day-03/pair-01/report-01.md) · [2](work/day-03/pair-02/report-02.md) · [3](work/day-03/pair-03/report-03.md) · [4](work/day-03/pair-04/report-04.md) |
-| 4 | Godot: охранник, фонарь, погоня, экспорт; Minecraft: ковёр, молот, Хранитель, печать | [1](work/day-04/pair-01/report-01.md) · [2](work/day-04/pair-02/report-02.md) · [3](work/day-04/pair-03/report-03.md) · [4](work/day-04/pair-04/report-04.md) |
+| 4 | Godot: охранник, фонарь, погоня, экспорт; Minecraft: ковёр, молот, Хранитель, печать | [1](work/day-04/pair-01/report-01.md) · [2](work/day-04/pair-02/report-02.md) · [3](work/day-04/pair-03/report-03.md) · [4](work/day-04/pair-04/report-04.md) · [видео](work/day-04/video/day4.mp4) |
 | 5–10 | Задания появятся по мере проведения практики | — |
 
 Отчёты лежат в `work/day-XX/pair-YY`: файл `report-0N.md` и папка `screens` со снимками.
