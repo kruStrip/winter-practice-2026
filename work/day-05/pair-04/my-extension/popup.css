@@ -1,0 +1,52 @@
+body {
+  margin: 0;
+  padding: 20px;
+  width: 330px;
+  background: #0b2b2a;
+  color: #f8fafc;
+  font: 16px/1.45 system-ui, sans-serif;
+}
+h1 {
+  font-size: 23px;
+  margin: 0 0 6px;
+  color: #fbbf24;
+}
+.hint {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #a7cfc9;
+}
+label { display: block; font-weight: 600 }
+textarea,
+button,
+output {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 8px;
+  font: inherit;
+  padding: 10px;
+  margin-top: 8px;
+  border: none;
+}
+textarea {
+  background: #ffffff;
+  color: #0b2b2a;
+  font-size: 15px;
+  resize: vertical;
+}
+button {
+  background: #fbbf24;
+  color: #0b2b2a;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { background: #fcd34d }
+button:active { transform: translateY(1px) }
+output {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #14413f;
+  font-weight: 600;
+}
+output:empty { display: none }

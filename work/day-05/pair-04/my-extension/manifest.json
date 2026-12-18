@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Время чтения",
+  "description": "Считает слова в тексте и показывает, сколько минут его читать при скорости 120 слов в минуту.",
+  "version": "1.0.1",
+  "icons": {"128": "icon.png"},
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Время чтения",
+    "default_icon": "icon.png"
+  }
+}
