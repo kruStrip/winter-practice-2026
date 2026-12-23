@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Полиграфический растр — Canvas API</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="eyebrow">Canvas API · учебный проект</p>
+      <h1>Полиграфический растр</h1>
+      <p class="lead">
+        Берём серый градиент, читаем яркость каждой ячейки через <code>getImageData()</code>
+        и печатаем вместо неё чёрный круг: чем темнее ячейка, тем крупнее точка.
+      </p>
+    </header>
+
+    <main>
+      <p class="banner"><b>Версия до доработки.</b> Шаг сетки зафиксирован константой <code>STEP = 16</code> в <code>before/app.js</code>. Итоговая версия с ползунком — <a href="../">в корне проекта</a>.</p>
+      <section class="controls" aria-label="Параметры растра">
+        <p class="control-label">Шаг сетки: <output>16 px</output> — фиксирован</p>
+        <p class="stats" id="stats" aria-live="polite"></p>
+      </section>
+
+      <section class="stage" aria-label="Результат">
+        <figure class="panel">
+          <figcaption><span class="tag">1</span> Исходник · серый градиент</figcaption>
+          <canvas id="source" width="640" height="400"
+            aria-label="Серый градиент: тёмный левый край и белая полоса справа"></canvas>
+        </figure>
+        <figure class="panel panel--accent">
+          <figcaption><span class="tag">2</span> Растр · чёрные круги</figcaption>
+          <canvas id="raster" width="640" height="400"
+            aria-label="Растр из чёрных кругов: радиус круга зависит от яркости ячейки"></canvas>
+        </figure>
+      </section>
+
+      <section class="check" aria-labelledby="checkTitle">
+        <div class="check-head">
+          <h2 id="checkTitle">Контрольная проверка пикселей</h2>
+          <p>Четыре ячейки из среднего ряда: от тёмного края к белой полосе.</p>
+        </div>
+        <div class="table-wrap">
+          <table id="checkTable">
+            <thead>
+              <tr>
+                <th>Ячейка (x; y)</th>
+                <th>Смещение в RGBA</th>
+                <th>RGBA</th>
+                <th>Яркость</th>
+                <th>Тёмность</th>
+                <th>Радиус</th>
+                <th>Круг</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="notes">
+        <h2>Как это устроено</h2>
+        <ol>
+          <li><b>Источник.</b> <code>drawSource()</code> рисует на первом холсте линейный градиент из
+            массива <code>GRADIENT_STOPS</code>: слева темно, к 72% ширины — белая полоса.</li>
+          <li><b>Чтение пикселей.</b> <code>getImageData()</code> возвращает массив RGBA, по 4 байта
+            на пиксель. Смещение ячейки с центром (cx; cy): <code>(cy × 640 + cx) × 4</code>.</li>
+          <li><b>Круг.</b> Яркость = <code>0.299R + 0.587G + 0.114B</code>, тёмность = <code>1 − яркость / 255</code>,
+            радиус = <code>(шаг / 2) × √тёмность</code>. Белые ячейки пропускаются.</li>
+          <li><b>Отрисовка.</b> <code>arc(cx, cy, radius, 0, 2π)</code> и <code>fill()</code> на втором холсте;
+            таблица выше показывает, как из RGBA получается радиус.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <span>Canvas API · Полиграфический растр · версия до доработки</span>
+      <a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getImageData" target="_blank" rel="noopener">MDN: getImageData() ↗</a>
+    </footer>
+  </div>
+
+  <script src="../halftone.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
